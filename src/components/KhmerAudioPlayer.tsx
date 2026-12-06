@@ -50,6 +50,12 @@ export const KhmerAudioPlayer: React.FC<KhmerAudioPlayerProps> = ({
         .then(() => setPlaying(true))
         .catch((err) => {
           setPlaying(false);
+          if (
+            err instanceof DOMException &&
+            (err.name === "NotAllowedError" || err.name === "AbortError")
+          ) {
+            return;
+          }
           onError?.(err instanceof Error ? err.message : "Audio playback failed.");
         });
     }

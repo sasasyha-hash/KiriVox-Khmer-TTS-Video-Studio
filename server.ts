@@ -96,56 +96,102 @@ async function createApp() {
         ? style.trim()
         : "Clear, natural Khmer pronunciation, steady pace";
 
-    try {
-      const response = await ttsAi.models.generateContent({
-        model: "gemini-3.8-flash-lite-tts",
-        contents: [
-          {
-            role: "user",
-            parts: [
-              {
-                text: trimmedText,
-                speechMetadata: {
-                  style: cleanStyle,
+    const attempts: Array<{ model: string; delayMs: number }> = [
+      { model: "gemini-3.8-flash-lite-tts", delayMs: 0 },
+      { model: "gemini-3.8-flash-lite-tts", delayMs: 500 },
+      { model: "gemini-3.8-flash-tts", delayMs: 300 },
+      { model: "gemini-3.8-flash-tts", delayMs: 800 },
+    ];
+
+    let lastError: unknown = null;
+
+    for (const attempt of attempts) {
+      if (attempt.delayMs > 0) {
+        await new Promise((resolve) => setTimeout(resolve, attempt.delayMs));
+      }
+
+      try {
+        const response = await ttsAi.models.generateContent({
+          model: attempt.model,
+          contents: [
+            {
+              role: "user",
+              parts: [
+                {
+                  text: trimmedText,
+                  speechMetadata: {
+                    style: cleanStyle,
+                  },
                 },
+              ],
+            },
+          ],
+          config: {
+            responseModalities: ["AUDIO"],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName },
               },
-            ],
-          },
-        ],
-        config: {
-          responseModalities: ["AUDIO"],
-          speechConfig: {
-            voiceConfig: {
-              prebuiltVoiceConfig: { voiceName },
             },
           },
-        },
-      });
+        });
 
-      const base64Audio =
-        response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-      if (!base64Audio) {
-        res.status(502).json({ error: "No audio payload returned from speech synthesizer." });
+        const parts = response.candidates?.[0]?.content?.parts ?? [];
+        const audioPart = parts.find((p) => p.inlineData?.data);
+        const base64Audio = audioPart?.inlineData?.data;
+        if (!base64Audio) {
+          lastError = new Error("No audio payload returned from speech synthesizer.");
+          continue;
+        }
+
+        const wavBuffer = Buffer.from(base64Audio, "base64");
+        if (wavBuffer.length === 0) {
+          lastError = new Error("Empty WAV buffer returned from speech synthesizer.");
+          continue;
+        }
+
+        res.setHeader("Content-Type", "audio/wav");
+        res.setHeader("Cache-Control", "no-store");
+        res.send(wavBuffer);
         return;
+      } catch (error) {
+        lastError = error;
+        const msg = error instanceof Error ? error.message : String(error);
+        const isTransient =
+          msg.includes("503") ||
+          msg.includes("UNAVAILABLE") ||
+          msg.includes("429") ||
+          msg.includes("RESOURCE_EXHAUSTED") ||
+          msg.includes("high demand");
+        if (!isTransient) {
+          break;
+        }
       }
-
-      const wavBuffer = Buffer.from(base64Audio, "base64");
-      if (wavBuffer.length === 0) {
-        res.status(502).json({ error: "Empty WAV buffer returned from speech synthesizer." });
-        return;
-      }
-
-      res.setHeader("Content-Type", "audio/wav");
-      res.setHeader("Cache-Control", "no-store");
-      res.send(wavBuffer);
-    } catch (error) {
-      res.status(502).json({
-        error:
-          error instanceof Error
-            ? error.message
-            : "Failed to synthesize Khmer audio preview.",
-      });
     }
+
+    let friendlyMessage = "Failed to synthesize Khmer audio preview.";
+    let statusCode = 502;
+    if (lastError instanceof Error) {
+      friendlyMessage = lastError.message;
+      try {
+        const parsed = JSON.parse(lastError.message);
+        if (parsed?.error?.message) {
+          friendlyMessage = parsed.error.message;
+        }
+        if (parsed?.error?.code === 503 || parsed?.error?.code === 429) {
+          statusCode = 503;
+        }
+      } catch {
+        if (
+          lastError.message.includes("503") ||
+          lastError.message.includes("UNAVAILABLE")
+        ) {
+          statusCode = 503;
+        }
+      }
+    }
+
+    res.status(statusCode).json({ error: friendlyMessage });
   });
 
   if (!IS_PROD) {
