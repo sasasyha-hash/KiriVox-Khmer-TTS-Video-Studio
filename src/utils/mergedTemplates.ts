@@ -1,18 +1,18 @@
 import JSZip from "jszip";
 import {
   VOICE_PRESETS,
-  type KiriVoice,
+  type ApsaraVoice,
   type StoryboardProject,
   type VoicePreset,
 } from "../data/unifiedCatalog";
 import { buildSrtFromScenes } from "./khmerUtils";
 
 export function generateUnifiedManifestJson(
-  voices: KiriVoice[],
+  voices: ApsaraVoice[],
   presets: Record<string, VoicePreset> = VOICE_PRESETS
 ): string {
   const payload = {
-    name: "KiriVox Zero-API Unified Voice & Preset Manifest",
+    name: "ApsaraVox Zero-API Unified Voice & Preset Manifest",
     mode: "local-voxcpm2-voice-cloning",
     apiKeyRequired: false,
     voxcpm2DefaultModel: "ravuthz/VoxCPM2-khmer",
@@ -35,7 +35,7 @@ export function generateUnifiedManifestJson(
   return JSON.stringify(payload, null, 2);
 }
 
-export function generateUnifiedVoicesCsv(voices: KiriVoice[]): string {
+export function generateUnifiedVoicesCsv(voices: ApsaraVoice[]): string {
   const header = [
     "id",
     "name",
@@ -66,7 +66,7 @@ export function generateUnifiedVoicesCsv(voices: KiriVoice[]): string {
 }
 
 export function generateUnifiedKhmerTtsPy(): string {
-  return `"""Zero-API-Key Khmer TTS & Voice Cloning Engine (VoxCPM2 48 kHz + 23 Kiri Voice Profiles)."""
+  return `"""Zero-API-Key Khmer TTS & Voice Cloning Engine (VoxCPM2 48 kHz + 23 Apsara Voice Profiles)."""
 
 from __future__ import annotations
 
@@ -271,7 +271,7 @@ def resolve_voice_and_style(
     prompt_text = item.get("prompt_text") or cli_prompt_text
     reference_wav = item.get("reference_wav") or cli_ref_wav
 
-    # Auto-wire Kiri voice sample + refText from unified_voices.json for local VoxCPM2 voice cloning (0 API key)
+    # Auto-wire Apsara voice sample + refText from unified_voices.json for local VoxCPM2 voice cloning (0 API key)
     if clone_mode != "style_only" and voice_entry and not (prompt_wav or reference_wav):
         candidate = ref_dir / voice_entry["filePath"]
         if candidate.exists():
@@ -298,13 +298,13 @@ def resolve_voice_and_style(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="KiriVox Zero-API Khmer TTS (VoxCPM2 + 23 Kiri Voice Profiles)")
+    parser = argparse.ArgumentParser(description="ApsaraVox Zero-API Khmer TTS (VoxCPM2 + 23 Apsara Voice Profiles)")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--text", help="Khmer/multilingual text to speak")
     source.add_argument("--text-file", help="Path to UTF-8 text file")
     source.add_argument("--batch-json", help="Batch JSON file")
 
-    parser.add_argument("--voice", default="Sophon", help="Kiri voice profile name (e.g. Sophon, Maly, Sota)")
+    parser.add_argument("--voice", default="Sophon", help="Apsara voice profile name (e.g. Sophon, Maly, Sota)")
     parser.add_argument("--clone-mode", default="continuation", choices=["continuation", "zeroshot", "style_only"])
     parser.add_argument("--preset", default=None, help="VoxCPM2 preset (news_anchor, storyteller, short_reel, teacher)")
     parser.add_argument("--style", default=None, help="Explicit VoxCPM2 style description")
@@ -313,7 +313,7 @@ def main() -> None:
     parser.add_argument("--prompt-text", default=None, help="Override transcript of --prompt-wav")
 
     parser.add_argument("--manifest", default=str(MANIFEST_PATH), help="Unified voices JSON manifest")
-    parser.add_argument("--reference-dir", default="voices", help="Folder holding local Kiri .mp3/.wav samples")
+    parser.add_argument("--reference-dir", default="voices", help="Folder holding local Apsara .mp3/.wav samples")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Hugging Face model ID or local folder")
     parser.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda", "mps"])
     parser.add_argument("--no-optimize", action="store_true")
@@ -408,7 +408,7 @@ if __name__ == "__main__":
 }
 
 export function generateUnifiedVideoPipelinePy(): string {
-  return `"""Zero-API-Key Khmer Video Assembly Pipeline (VoxCPM2 + 23 Kiri Voice Profiles + FFmpeg + SRT)."""
+  return `"""Zero-API-Key Khmer Video Assembly Pipeline (VoxCPM2 + 23 Apsara Voice Profiles + FFmpeg + SRT)."""
 
 from __future__ import annotations
 
@@ -608,7 +608,7 @@ def assemble_video(args: argparse.Namespace) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="KiriVox Zero-API Video Pipeline")
+    parser = argparse.ArgumentParser(description="ApsaraVox Zero-API Video Pipeline")
     parser.add_argument("--storyboard", required=True)
     parser.add_argument("--output-dir", default="build_video")
     parser.add_argument("--model", default=None)
@@ -644,12 +644,12 @@ huggingface-cli download ggml-org/VoxCPM2-GGUF --local-dir .\\models\\voxcpm2-gg
 }
 
 export function generateUnifiedReadmeMd(): string {
-  return `# KiriVox Zero-API Khmer TTS & Video Kit (VoxCPM2 + 23 Kiri Voices)
+  return `# ApsaraVox Zero-API Khmer TTS & Video Kit (VoxCPM2 + 23 Apsara Voices)
 
-កញ្ចប់បញ្ចូលគ្នាដោយ **មិនប្រើ API Key (0 API Cost ១០០%)** រវាង **VoxCPM2** (48 kHz Local TTS & FFmpeg Video Pipeline) និង **បញ្ជីសំឡេង Kiri ទាំង ២៣** (\`Maly\`, \`Arun\`, \`Bora\`, \`Sophon\`, \`Sota\`...) ដែលមានឯកសារសំឡេងដើមភ្ជាប់មកជាមួយស្រាប់ក្នុង \`voices/\`។
+កញ្ចប់បញ្ចូលគ្នាដោយ **មិនប្រើ API Key (0 API Cost ១០០%)** រវាង **VoxCPM2** (48 kHz Local TTS & FFmpeg Video Pipeline) និង **បញ្ជីសំឡេង Apsara ទាំង ២៣** (\`Maly\`, \`Arun\`, \`Bora\`, \`Sophon\`, \`Sota\`...) ដែលមានឯកសារសំឡេងដើមភ្ជាប់មកជាមួយស្រាប់ក្នុង \`voices/\`។
 
 ## ១. រចនាសម្ព័ន្ធឯកសារបញ្ចូលគ្នា
-- \`voices/\` — **ឯកសារសំឡេងដើម Kiri ទាំង ២៣ (\`.mp3\` / \`.wav\`)** ភ្ជាប់មកស្រាប់សម្រាប់ Auto Voice Cloning
+- \`voices/\` — **ឯកសារសំឡេងដើម Apsara ទាំង ២៣ (\`.mp3\` / \`.wav\`)** ភ្ជាប់មកស្រាប់សម្រាប់ Auto Voice Cloning
 - \`scripts/khmer_tts.py\` — បម្លែងអក្សរខ្មែរទៅជា WAV 48 kHz លើកុំព្យូទ័រផ្ទាល់ និងភ្ជាប់ **Auto Voice Cloning** ជាមួយ \`voices/\` + \`refText\` ដោយស្វ័យប្រវត្តិ
 - \`scripts/video_pipeline.py\` — ផ្គុំរូបភាព/វីដេអូ + សំឡេង + Subtitle \`.srt\` ដោយស្វ័យប្រវត្តិជាមួយ FFmpeg
 - \`resources/unified_voices.json\` — បញ្ជីសំឡេងទាំង ២៣ (១៩ ខ្មែរ + ៤ អង់គ្លេស) បញ្ចូលគ្នាជាមួយ Preset ទាំង ៤ (\`news_anchor\`, \`storyteller\`, \`short_reel\`, \`teacher\`)
@@ -658,7 +658,7 @@ export function generateUnifiedReadmeMd(): string {
 - \`references/low_vram_gguf_guide.md\` — ការណែនាំសម្រាប់ GPU 4 GB (GGUF Q8_0) ឬ CPU
 
 ## ២. របៀបប្រើប្រាស់ (ឥតគិតថ្លៃ API ១០០%)
-### A. បង្កើតសំឡេងពីសំឡេងគំរូ Kiri ទាំង ២៣ (Voice Cloning ភ្លាមៗ)
+### A. បង្កើតសំឡេងពីសំឡេងគំរូ Apsara ទាំង ២៣ (Voice Cloning ភ្លាមៗ)
 ឯកសារសំឡេងគំរូទាំង ២៣ (\`Maly.mp3\`, \`Sophon.wav\`, \`Sota.wav\`...) មានរួចជាស្រេចក្នុង Folder \`voices/\`៖
 \`\`\`bash
 pip install voxcpm soundfile numpy torch
@@ -673,7 +673,7 @@ python scripts/video_pipeline.py --storyboard examples/storyboard.json --output-
 }
 
 export async function buildMergedZipBlob(
-  voices: KiriVoice[],
+  voices: ApsaraVoice[],
   storyboard: StoryboardProject
 ): Promise<Blob> {
   const zip = new JSZip();

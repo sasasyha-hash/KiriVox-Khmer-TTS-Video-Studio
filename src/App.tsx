@@ -9,8 +9,8 @@ import {
 } from "lucide-react";
 import {
   DEFAULT_STORYBOARD,
-  KIRI_VOICES,
-  type KiriVoice,
+  APSARA_VOICES,
+  type ApsaraVoice,
   type PresetKey,
   type StoryboardProject,
 } from "./data/unifiedCatalog";
@@ -32,7 +32,7 @@ const NAV_ITEMS: {
   {
     id: "voices",
     label: "Voice Bridge",
-    sublabel: "23 Kiri Voices × VoxCPM2",
+    sublabel: "23 Apsara Voices × VoxCPM2",
     icon: Mic2,
   },
   {
@@ -63,7 +63,7 @@ const NAV_ITEMS: {
 
 export default function App() {
   const [section, setSection] = useState<StudioSection>("voices");
-  const [voices, setVoices] = useState<KiriVoice[]>(KIRI_VOICES);
+  const [voices, setVoices] = useState<ApsaraVoice[]>(APSARA_VOICES);
   const [selectedVoiceId, setSelectedVoiceId] = useState<string>("16993");
   const [localSamples, setLocalSamples] = useState<Record<string, string>>({});
   const [project, setProject] = useState<StoryboardProject>(DEFAULT_STORYBOARD);
@@ -76,7 +76,7 @@ export default function App() {
         const rawVoices = d?.voicesManifest?.voices;
         if (Array.isArray(rawVoices) && rawVoices.length > 0) {
           setVoices((prev) =>
-            rawVoices.map((rv: Partial<KiriVoice>) => {
+            rawVoices.map((rv: Partial<ApsaraVoice>) => {
               const existing = prev.find((p) => p.id === rv.id);
               return {
                 id: rv.id || existing?.id || "",
@@ -109,7 +109,7 @@ export default function App() {
   };
 
   const handleAddSceneFromVoice = (
-    voice: KiriVoice,
+    voice: ApsaraVoice,
     preset: PresetKey,
     text: string
   ) => {
@@ -163,7 +163,7 @@ export default function App() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "kirivox-zero-api-kit.zip";
+      a.download = "apsaravox-zero-api-kit.zip";
       a.click();
       URL.revokeObjectURL(url);
     } finally {
@@ -181,7 +181,7 @@ export default function App() {
             href="/"
             className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap block"
           >
-            KiriVox Studio
+            ApsaraVox Studio
           </a>
         </div>
 
@@ -219,7 +219,7 @@ export default function App() {
         <div className="hidden lg:block mt-auto p-5 border-t border-slate-200 space-y-2 text-xs text-slate-500">
           <div className="font-medium text-slate-700">Zero-API Local Mode</div>
           <div className="tabular-nums">
-            {voices.length} Kiri Voices · 4 VoxCPM2 Presets
+            {voices.length} Apsara Voices · 4 VoxCPM2 Presets
           </div>
           <div className="tabular-nums">
             {project.scenes.length} Scenes · 48 kHz WAV
@@ -230,7 +230,7 @@ export default function App() {
       <div className="flex-1 min-w-0 flex flex-col">
         <header className="bg-white border-b border-slate-200 px-6 py-3.5 flex items-center justify-between gap-8">
           <div className="flex items-center gap-2 text-sm min-w-0">
-            <span className="text-slate-400 whitespace-nowrap">KiriVox</span>
+            <span className="text-slate-400 whitespace-nowrap">ApsaraVox</span>
             <span className="text-slate-300">/</span>
             <h1 className="font-semibold text-slate-900 truncate">
               {activeNav.label}

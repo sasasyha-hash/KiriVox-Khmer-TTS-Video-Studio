@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import {
   VOICE_PRESETS,
-  type KiriVoice,
+  type ApsaraVoice,
   type PresetKey,
 } from "../data/unifiedCatalog";
 import { normalizeKhmerText } from "../utils/khmerUtils";
@@ -22,12 +22,12 @@ import { synthesizeKhmerPreview } from "../utils/ttsClient";
 import { KhmerAudioPlayer } from "./KhmerAudioPlayer";
 
 interface VoiceBridgeViewProps {
-  voices: KiriVoice[];
+  voices: ApsaraVoice[];
   selectedVoiceId: string;
   onSelectVoice: (id: string) => void;
   localSamples: Record<string, string>;
   onAttachLocalSamples: (updates: Record<string, string>) => void;
-  onAddSceneFromVoice: (voice: KiriVoice, preset: PresetKey, text: string) => void;
+  onAddSceneFromVoice: (voice: ApsaraVoice, preset: PresetKey, text: string) => void;
 }
 
 export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
@@ -50,7 +50,7 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
   );
   const [device, setDevice] = useState<"auto" | "cuda" | "cpu">("auto");
   const [testText, setTestText] = useState(
-    "សួស្តីអ្នកទាំងអស់គ្នា! នេះគឺជាការបញ្ចូលគ្នារវាងសំឡេងគំរូ Kiri ទាំងម្ភៃបីសំឡេង និង VoxCPM2 លើកុំព្យូទ័រផ្ទាល់ ដោយមិនប្រើ API Key។"
+    "សួស្តីអ្នកទាំងអស់គ្នា! នេះគឺជាការបញ្ចូលគ្នារវាងសំឡេងគំរូ Apsara ទាំងម្ភៃបីសំឡេង និង VoxCPM2 លើកុំព្យូទ័រផ្ទាល់ ដោយមិនប្រើ API Key។"
   );
   const [copiedCmd, setCopiedCmd] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
@@ -65,7 +65,7 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
   const singleFileRef = useRef<HTMLInputElement | null>(null);
   const batchFilesRef = useRef<HTMLInputElement | null>(null);
 
-  const getSampleUrl = (voice: KiriVoice) =>
+  const getSampleUrl = (voice: ApsaraVoice) =>
     localSamples[voice.name] || voice.sampleUrl;
 
   const filteredVoices = useMemo(() => {
@@ -92,7 +92,7 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
     [voices, localSamples]
   );
 
-  const handleVoicePick = (voice: KiriVoice) => {
+  const handleVoicePick = (voice: ApsaraVoice) => {
     onSelectVoice(voice.id);
     setActivePreset(voice.recommendedPreset);
     setAudioNotice(null);
@@ -178,7 +178,7 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
     setPlayingVoiceId(null);
   };
 
-  const playVoiceSample = async (voice: KiriVoice) => {
+  const playVoiceSample = async (voice: ApsaraVoice) => {
     const url = getSampleUrl(voice);
     if (!audioRef.current || !url) return;
     setAudioNotice(null);
@@ -198,7 +198,7 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
     }
   };
 
-  const handleToggleQuickPlay = async (voice: KiriVoice) => {
+  const handleToggleQuickPlay = async (voice: ApsaraVoice) => {
     if (playingVoiceId === voice.id) {
       stopQuickAudio();
       return;
@@ -206,7 +206,7 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
     await playVoiceSample(voice);
   };
 
-  const handleOpenOriginalInPlayer = (voice: KiriVoice) => {
+  const handleOpenOriginalInPlayer = (voice: ApsaraVoice) => {
     const url = getSampleUrl(voice);
     if (!url) return;
     stopQuickAudio();
@@ -215,7 +215,7 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
       URL.revokeObjectURL(previewAudioUrl);
     }
     setPreviewAudioUrl(url);
-    setPreviewTitle(`${voice.name} · សំឡេងដើម Kiri (${voice.filePath})`);
+    setPreviewTitle(`${voice.name} · សំឡេងដើម Apsara (${voice.filePath})`);
     setPreviewDownloadName(voice.filePath);
   };
 
@@ -260,7 +260,7 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
       );
     } else {
       setAudioNotice(
-        "No filenames matched Kiri voice names (e.g. Maly.mp3, Sophon.wav)."
+        "No filenames matched Apsara voice names (e.g. Maly.mp3, Sophon.wav)."
       );
     }
     e.target.value = "";
@@ -326,16 +326,16 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
         className="hidden"
       />
 
-      {/* Left Column: 23-Voice Kiri Catalog */}
+      {/* Left Column: 23-Voice Apsara Catalog */}
       <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl overflow-hidden">
         <div className="p-4 border-b border-slate-200 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-slate-900">
-                23 Kiri Voice Profiles ({filteredVoices.length})
+                23 Apsara Voice Profiles ({filteredVoices.length})
               </h2>
               <div className="text-xs text-slate-500 tabular-nums mt-0.5">
-                19 Khmer · 4 English · {readySamplesCount}/23 Kiri samples ready
+                19 Khmer · 4 English · {readySamplesCount}/23 Apsara samples ready
               </div>
             </div>
             <button
@@ -507,7 +507,7 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
                   ) : (
                     <Play className="w-3.5 h-3.5" />
                   )}
-                  {isPlayingActive ? "ឈប់ស្តាប់" : "ស្តាប់សំឡេងដើម Kiri"}
+                  {isPlayingActive ? "ឈប់ស្តាប់" : "ស្តាប់សំឡេងដើម Apsara"}
                 </button>
               )}
               <button
@@ -529,7 +529,7 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
             </div>
           </div>
 
-          {/* Kiri Reference Transcript */}
+          {/* Apsara Reference Transcript */}
           <div className="p-6 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-slate-900">

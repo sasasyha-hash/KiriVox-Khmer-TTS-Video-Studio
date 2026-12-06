@@ -1,8 +1,8 @@
-import { VOICE_PRESETS, type KiriVoice, type PresetKey } from "../data/unifiedCatalog";
+import { VOICE_PRESETS, type ApsaraVoice, type PresetKey } from "../data/unifiedCatalog";
 
 export async function synthesizeKhmerPreview(params: {
   text: string;
-  voice?: KiriVoice;
+  voice?: ApsaraVoice;
   preset?: PresetKey;
   styleOverride?: string;
 }): Promise<{ url: string; blob: Blob }> {

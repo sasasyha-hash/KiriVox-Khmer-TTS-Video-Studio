@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Check, Copy, Loader2, Play, Sparkles, Trash2, Volume2 } from "lucide-react";
 import {
   VOICE_PRESETS,
-  type KiriVoice,
+  type ApsaraVoice,
   type PresetKey,
 } from "../data/unifiedCatalog";
 import { normalizeKhmerText } from "../utils/khmerUtils";
@@ -10,7 +10,7 @@ import { synthesizeKhmerPreview } from "../utils/ttsClient";
 import { KhmerAudioPlayer } from "./KhmerAudioPlayer";
 
 interface KhmerListeningViewProps {
-  voices: KiriVoice[];
+  voices: ApsaraVoice[];
 }
 
 interface ListenClip {
@@ -126,14 +126,14 @@ export const KhmerListeningView: React.FC<KhmerListeningViewProps> = ({
     }
   };
 
-  const handlePlayOriginalKiri = () => {
+  const handlePlayOriginalApsara = () => {
     if (!selectedVoice?.sampleUrl) return;
     setError(null);
     const id = `orig_${selectedVoice.id}_${Date.now()}`;
     const newClip: ListenClip = {
       id,
       voiceName: selectedVoice.name,
-      presetLabel: "សំឡេងដើម Kiri",
+      presetLabel: "សំឡេងដើម Apsara",
       text: selectedVoice.refText,
       url: selectedVoice.sampleUrl,
       downloadName: selectedVoice.filePath,
@@ -177,7 +177,7 @@ export const KhmerListeningView: React.FC<KhmerListeningViewProps> = ({
                 កម្មវិធីស្តាប់ភាសាខ្មែរ សាកល្បង (Khmer Audio Test)
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                ស្តាប់សំឡេងដើម Kiri ទាំង ២៣ ផ្ទាល់ ឬសាកល្បងអានឃ្លាភាសាខ្មែរថ្មីៗ
+                ស្តាប់សំឡេងដើម Apsara ទាំង ២៣ ផ្ទាល់ ឬសាកល្បងអានឃ្លាភាសាខ្មែរថ្មីៗ
               </p>
             </div>
             <span className="text-xs text-slate-500 tabular-nums">
@@ -224,7 +224,7 @@ export const KhmerListeningView: React.FC<KhmerListeningViewProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                Voice Profile (23 Kiri Profiles)
+                Voice Profile (23 Apsara Profiles)
               </label>
               <select
                 value={selectedVoiceName}
@@ -273,7 +273,7 @@ export const KhmerListeningView: React.FC<KhmerListeningViewProps> = ({
               {selectedVoice?.sampleUrl && (
                 <button
                   type="button"
-                  onClick={handlePlayOriginalKiri}
+                  onClick={handlePlayOriginalApsara}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors whitespace-nowrap shrink-0"
                 >
                   <Play className="w-3.5 h-3.5" />

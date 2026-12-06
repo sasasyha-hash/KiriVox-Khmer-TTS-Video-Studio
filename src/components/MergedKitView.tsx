@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Check, Copy, Download, FileCode2, FolderArchive } from "lucide-react";
 import {
   VOICE_PRESETS,
-  type KiriVoice,
+  type ApsaraVoice,
   type StoryboardProject,
 } from "../data/unifiedCatalog";
 import { buildSrtFromScenes } from "../utils/khmerUtils";
@@ -16,7 +16,7 @@ import {
 } from "../utils/mergedTemplates";
 
 interface MergedKitViewProps {
-  voices: KiriVoice[];
+  voices: ApsaraVoice[];
   project: StoryboardProject;
   onDownloadZip: () => void;
   zipLoading: boolean;
@@ -59,7 +59,7 @@ export const MergedKitView: React.FC<MergedKitViewProps> = ({
       "khmer_tts.py": {
         path: "scripts/khmer_tts.py",
         summary:
-          "Local 48 kHz VoxCPM2 TTS & auto voice cloning using 23 Kiri profiles + refText (0 API key)",
+          "Local 48 kHz VoxCPM2 TTS & auto voice cloning using 23 Apsara profiles + refText (0 API key)",
         content: generateUnifiedKhmerTtsPy(),
       },
       "video_pipeline.py": {
@@ -71,7 +71,7 @@ export const MergedKitView: React.FC<MergedKitViewProps> = ({
       "unified_voices.json": {
         path: "resources/unified_voices.json",
         summary:
-          "Combined 23 Kiri voices + 4 VoxCPM2 presets + Khmer/English refText transcripts",
+          "Combined 23 Apsara voices + 4 VoxCPM2 presets + Khmer/English refText transcripts",
         content: generateUnifiedManifestJson(voices, VOICE_PRESETS),
       },
       "voices.csv": {
@@ -127,11 +127,11 @@ export const MergedKitView: React.FC<MergedKitViewProps> = ({
       <div className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1 max-w-2xl">
           <h2 className="text-lg font-bold text-slate-900">
-            Zero-API-Key Unified KiriVox Package
+            Zero-API-Key Unified ApsaraVox Package
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed">
             Merges VoxCPM2 (48 kHz local synthesis + FFmpeg video assembly) with all 23
-            authentic Kiri voice audio files bundled inside <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">voices/</code> and Khmer/English reference transcripts. No API keys required.
+            authentic Apsara voice audio files bundled inside <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">voices/</code> and Khmer/English reference transcripts. No API keys required.
           </p>
         </div>
 

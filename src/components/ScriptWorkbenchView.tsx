@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { ArrowRight, Check, Copy, Download, Loader2, Sparkles, Split, Volume2 } from "lucide-react";
 import {
   VOICE_PRESETS,
-  type KiriVoice,
+  type ApsaraVoice,
   type PresetKey,
 } from "../data/unifiedCatalog";
 import {
@@ -14,7 +14,7 @@ import { synthesizeKhmerPreview } from "../utils/ttsClient";
 import { KhmerAudioPlayer } from "./KhmerAudioPlayer";
 
 interface ScriptWorkbenchViewProps {
-  voices: KiriVoice[];
+  voices: ApsaraVoice[];
   onExportChunksToStoryboard: (
     chunks: string[],
     voiceName: string,
@@ -26,7 +26,7 @@ const SAMPLE_SCRIPTS = [
   {
     id: "tech",
     label: "AI Video Guide (Numbers + Units)",
-    text: "សួស្តីឆ្នាំ 2026! ថ្ងៃនេះយើងនឹងបង្ហាញពីរបៀបប្រើប្រាស់ VoxCPM2 កម្រិត 48 kHz និង Kiri TTS 100% ដោយមិនចាំបាច់បង់ថ្លៃ API ឡើយ។ សម្រាប់កុំព្យូទ័រដែលមាន VRAM 4 GB អ្នកអាចប្រើ GGUF Q8_0 បានយ៉ាងរលូន។",
+    text: "សួស្តីឆ្នាំ 2026! ថ្ងៃនេះយើងនឹងបង្ហាញពីរបៀបប្រើប្រាស់ VoxCPM2 កម្រិត 48 kHz និង Apsara TTS 100% ដោយមិនចាំបាច់បង់ថ្លៃ API ឡើយ។ សម្រាប់កុំព្យូទ័រដែលមាន VRAM 4 GB អ្នកអាចប្រើ GGUF Q8_0 បានយ៉ាងរលូន។",
   },
   {
     id: "story",
@@ -36,7 +36,7 @@ const SAMPLE_SCRIPTS = [
   {
     id: "news",
     label: "Broadcast News Summary",
-    text: "ព័ត៌មានបច្ចេកវិទ្យាថ្ងៃទី 5 ខែធ្នូ ឆ្នាំ 2026៖ កញ្ចប់ផលិតសំឡេងខ្មែរ KiriVox បានដាក់បញ្ចូលសំឡេងគំរូចំនួន 23 ប្រភេទ ដើម្បីជួយសម្រួលដល់អ្នកផលិតមាតិកានិងស្ថាប័នអប់រំនៅកម្ពុជា។",
+    text: "ព័ត៌មានបច្ចេកវិទ្យាថ្ងៃទី 5 ខែធ្នូ ឆ្នាំ 2026៖ កញ្ចប់ផលិតសំឡេងខ្មែរ ApsaraVox បានដាក់បញ្ចូលសំឡេងគំរូចំនួន 23 ប្រភេទ ដើម្បីជួយសម្រួលដល់អ្នកផលិតមាតិកានិងស្ថាប័នអប់រំនៅកម្ពុជា។",
   },
 ];
 
@@ -194,7 +194,7 @@ export const ScriptWorkbenchView: React.FC<ScriptWorkbenchViewProps> = ({
         <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-medium text-slate-600 mb-1.5">
-              Target Kiri Voice
+              Target Apsara Voice
             </label>
             <select
               value={selectedVoiceName}

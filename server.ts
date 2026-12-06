@@ -210,7 +210,7 @@ async function createApp() {
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`KiriVox Studio running on http://0.0.0.0:${PORT}`);
+    console.log(`ApsaraVox Studio running on http://0.0.0.0:${PORT}`);
   });
 }
 

@@ -1,4 +1,4 @@
-export interface KiriVoice {
+export interface ApsaraVoice {
   id: string;
   name: string;
   language: "Khmer" | "English";
@@ -91,7 +91,7 @@ export const VOICE_PRESETS: Record<PresetKey, VoicePreset> = {
   },
 };
 
-export const KIRI_VOICES: KiriVoice[] = [
+export const APSARA_VOICES: ApsaraVoice[] = [
   {
     id: "91",
     name: "Maly",
@@ -394,7 +394,7 @@ export const KIRI_VOICES: KiriVoice[] = [
 ];
 
 export const DEFAULT_STORYBOARD: StoryboardProject = {
-  title: "KiriVox Zero-API Khmer Video",
+  title: "ApsaraVox Zero-API Khmer Video",
   resolution: "1920x1080",
   fps: 30,
   device: "auto",
@@ -420,7 +420,7 @@ export const DEFAULT_STORYBOARD: StoryboardProject = {
     {
       id: "scene_02",
       media: "assets/clip2.mp4",
-      text: "ជាមួយ VoxCPM2 និងសំឡេងគំរូពី Kiri ទាំងម្ភៃបីសំឡេង យើងអាចបម្លែងអក្សរខ្មែរទៅជាសំឡេងធម្មជាតិកម្រិតសែសិបប្រាំបីគីឡូហឺត លើកុំព្យូទ័រផ្ទាល់ ដោយមិនប្រើ API Key។",
+      text: "ជាមួយ VoxCPM2 និងសំឡេងគំរូពី Apsara ទាំងម្ភៃបីសំឡេង យើងអាចបម្លែងអក្សរខ្មែរទៅជាសំឡេងធម្មជាតិកម្រិតសែសិបប្រាំបីគីឡូហឺត លើកុំព្យូទ័រផ្ទាល់ ដោយមិនប្រើ API Key។",
       voice: "Sophon",
       preset: "storyteller",
       clone_mode: "continuation",

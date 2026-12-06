@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import {
   VOICE_PRESETS,
-  type KiriVoice,
+  type ApsaraVoice,
   type PresetKey,
   type StoryboardProject,
   type StoryboardScene,
@@ -31,7 +31,7 @@ import { KhmerAudioPlayer } from "./KhmerAudioPlayer";
 interface StoryboardBuilderViewProps {
   project: StoryboardProject;
   onChangeProject: (next: StoryboardProject) => void;
-  voices: KiriVoice[];
+  voices: ApsaraVoice[];
 }
 
 export const StoryboardBuilderView: React.FC<StoryboardBuilderViewProps> = ({
