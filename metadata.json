@@ -1,0 +1,6 @@
+{
+  "name": "KiriVox Khmer TTS & Video Studio",
+  "description": "Unified Khmer Text-to-Speech, Voice Cloning, and FFmpeg Video Pipeline merging Kiri TTS (23 voices) with VoxCPM2 (48 kHz local synthesis & storyboard video assembly).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
