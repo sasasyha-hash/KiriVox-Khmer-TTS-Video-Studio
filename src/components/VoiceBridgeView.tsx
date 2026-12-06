@@ -282,7 +282,7 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
         URL.revokeObjectURL(previewAudioUrl);
       }
       setPreviewAudioUrl(url);
-      setPreviewTitle(`${activeVoice.name} · ${label} (Browser Preview)`);
+      setPreviewTitle(`Browser Preview (${activeVoice.gender}) · ${label}`);
       setPreviewDownloadName(`preview_${activeVoice.name.toLowerCase()}.wav`);
     } catch (err) {
       setAudioNotice(
