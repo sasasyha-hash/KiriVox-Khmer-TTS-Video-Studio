@@ -55,14 +55,18 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
   const [copiedCmd, setCopiedCmd] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
   const [audioNotice, setAudioNotice] = useState<string | null>(null);
-  const [playingSample, setPlayingSample] = useState(false);
+  const [playingVoiceId, setPlayingVoiceId] = useState<string | null>(null);
   const [previewLoading, setPreviewLoading] = useState(false);
   const [previewAudioUrl, setPreviewAudioUrl] = useState<string | null>(null);
   const [previewTitle, setPreviewTitle] = useState("");
+  const [previewDownloadName, setPreviewDownloadName] = useState("preview.wav");
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const singleFileRef = useRef<HTMLInputElement | null>(null);
   const batchFilesRef = useRef<HTMLInputElement | null>(null);
+
+  const getSampleUrl = (voice: KiriVoice) =>
+    localSamples[voice.name] || voice.sampleUrl;
 
   const filteredVoices = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -83,8 +87,8 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
     [voices, selectedVoiceId]
   );
 
-  const attachedCount = useMemo(
-    () => voices.filter((v) => Boolean(localSamples[v.name])).length,
+  const readySamplesCount = useMemo(
+    () => voices.filter((v) => Boolean(localSamples[v.name] || v.sampleUrl)).length,
     [voices, localSamples]
   );
 
@@ -166,7 +170,16 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
     setTimeout(() => setCopiedRef(false), 1800);
   };
 
-  const playAudioUrl = async (url: string) => {
+  const stopQuickAudio = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+    setPlayingVoiceId(null);
+  };
+
+  const playVoiceSample = async (voice: KiriVoice) => {
+    const url = getSampleUrl(voice);
     if (!audioRef.current || !url) return;
     setAudioNotice(null);
     try {
@@ -174,15 +187,36 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
       audioRef.current.src = url;
       audioRef.current.load();
       await audioRef.current.play();
-      setPlayingSample(true);
+      setPlayingVoiceId(voice.id);
     } catch (err) {
-      setPlayingSample(false);
+      setPlayingVoiceId(null);
       setAudioNotice(
         err instanceof Error
           ? `Audio playback failed: ${err.message}`
-          : "Unable to play this local audio file in the browser."
+          : "Unable to play this voice file in the browser."
       );
     }
+  };
+
+  const handleToggleQuickPlay = async (voice: KiriVoice) => {
+    if (playingVoiceId === voice.id) {
+      stopQuickAudio();
+      return;
+    }
+    await playVoiceSample(voice);
+  };
+
+  const handleOpenOriginalInPlayer = (voice: KiriVoice) => {
+    const url = getSampleUrl(voice);
+    if (!url) return;
+    stopQuickAudio();
+    setAudioNotice(null);
+    if (previewAudioUrl && previewAudioUrl.startsWith("blob:")) {
+      URL.revokeObjectURL(previewAudioUrl);
+    }
+    setPreviewAudioUrl(url);
+    setPreviewTitle(`${voice.name} · សំឡេងដើម Kiri (${voice.filePath})`);
+    setPreviewDownloadName(voice.filePath);
   };
 
   const handleUploadSingleSample = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -222,30 +256,20 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
     if (matched > 0) {
       onAttachLocalSamples(updates);
       setAudioNotice(
-        `Matched ${matched} local voice sample${matched > 1 ? "s" : ""} automatically.`
+        `Replaced ${matched} voice sample${matched > 1 ? "s" : ""} from local files.`
       );
     } else {
       setAudioNotice(
-        "No filenames matched Kiri voice names (e.g. Maly.mp3, Sophon.wav). Use Attach on a single voice to bind manually."
+        "No filenames matched Kiri voice names (e.g. Maly.mp3, Sophon.wav)."
       );
     }
     e.target.value = "";
   };
 
-  const handleTogglePlay = async (url: string) => {
-    if (!audioRef.current || !url) return;
-    if (playingSample && audioRef.current.src === url) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-      setPlayingSample(false);
-      return;
-    }
-    await playAudioUrl(url);
-  };
-
   const handleListenKhmer = async (inputText: string, label: string) => {
     const clean = normalizeKhmerText(inputText).trim();
     if (!clean || !activeVoice) return;
+    stopQuickAudio();
     setPreviewLoading(true);
     setAudioNotice(null);
     try {
@@ -254,9 +278,12 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
         voice: activeVoice,
         preset: activePreset,
       });
-      if (previewAudioUrl) URL.revokeObjectURL(previewAudioUrl);
+      if (previewAudioUrl && previewAudioUrl.startsWith("blob:")) {
+        URL.revokeObjectURL(previewAudioUrl);
+      }
       setPreviewAudioUrl(url);
-      setPreviewTitle(`${activeVoice.name} · ${label}`);
+      setPreviewTitle(`${activeVoice.name} · ${label} (Browser Preview)`);
+      setPreviewDownloadName(`preview_${activeVoice.name.toLowerCase()}.wav`);
     } catch (err) {
       setAudioNotice(
         err instanceof Error ? err.message : "Failed to synthesize Khmer preview."
@@ -266,16 +293,17 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
     }
   };
 
-  const localUrl = activeVoice ? localSamples[activeVoice.name] : undefined;
+  const activeSampleUrl = activeVoice ? getSampleUrl(activeVoice) : "";
+  const isPlayingActive = Boolean(activeVoice && playingVoiceId === activeVoice.id);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <audio
         ref={audioRef}
-        onEnded={() => setPlayingSample(false)}
-        onPause={() => setPlayingSample(false)}
+        onEnded={() => setPlayingVoiceId(null)}
+        onPause={() => setPlayingVoiceId(null)}
         onError={() => {
-          setPlayingSample(false);
+          setPlayingVoiceId(null);
           if (audioRef.current?.getAttribute("src")) {
             setAudioNotice("Unsupported or unreadable audio file in this browser.");
           }
@@ -307,7 +335,7 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
                 23 Kiri Voice Profiles ({filteredVoices.length})
               </h2>
               <div className="text-xs text-slate-500 tabular-nums mt-0.5">
-                19 Khmer · 4 English · {attachedCount} local samples loaded
+                19 Khmer · 4 English · {readySamplesCount}/23 Kiri samples ready
               </div>
             </div>
             <button
@@ -316,7 +344,7 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0"
             >
               <FolderOpen className="w-3.5 h-3.5" />
-              Load Voice Files
+              Override Files
             </button>
           </div>
 
@@ -376,44 +404,76 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
           ) : (
             filteredVoices.map((voice) => {
               const isSelected = activeVoice?.id === voice.id;
-              const hasSample = Boolean(localSamples[voice.name]);
+              const isRowPlaying = playingVoiceId === voice.id;
+              const sampleUrl = getSampleUrl(voice);
               return (
-                <button
+                <div
                   key={voice.id}
-                  type="button"
+                  role="button"
+                  tabIndex={0}
                   onClick={() => handleVoicePick(voice)}
-                  className={`w-full text-left px-4 py-3 transition-colors flex items-center justify-between gap-3 ${
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handleVoicePick(voice);
+                    }
+                  }}
+                  className={`w-full text-left px-4 py-3 transition-colors flex items-center justify-between gap-3 cursor-pointer ${
                     isSelected ? "bg-blue-50/70" : "hover:bg-slate-50"
                   }`}
                 >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`text-sm font-semibold ${
-                          isSelected ? "text-blue-700" : "text-slate-900"
-                        }`}
-                      >
-                        {voice.name}
-                      </span>
-                      <span className="text-xs text-slate-400 font-mono tabular-nums">
-                        #{voice.id}
-                      </span>
-                    </div>
-                    <div className="text-xs text-slate-500 mt-0.5 truncate">
-                      {voice.language} · {voice.gender === "female" ? "Female" : "Male"} ·{" "}
-                      {voice.format.toUpperCase()} · {VOICE_PRESETS[voice.recommendedPreset].label}
+                  <div className="flex items-center gap-3 min-w-0">
+                    <button
+                      type="button"
+                      disabled={!sampleUrl}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleVoicePick(voice);
+                        void handleToggleQuickPlay(voice);
+                      }}
+                      aria-label={isRowPlaying ? `Stop ${voice.name}` : `Play ${voice.name}`}
+                      className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                        isRowPlaying
+                          ? "bg-emerald-600 text-white"
+                          : "bg-slate-100 text-slate-700 hover:bg-blue-100 hover:text-blue-700"
+                      }`}
+                    >
+                      {isRowPlaying ? (
+                        <Square className="w-3.5 h-3.5" />
+                      ) : (
+                        <Play className="w-3.5 h-3.5 ml-0.5" />
+                      )}
+                    </button>
+
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`text-sm font-semibold ${
+                            isSelected ? "text-blue-700" : "text-slate-900"
+                          }`}
+                        >
+                          {voice.name}
+                        </span>
+                        <span className="text-xs text-slate-400 font-mono tabular-nums">
+                          #{voice.id}
+                        </span>
+                      </div>
+                      <div className="text-xs text-slate-500 mt-0.5 truncate">
+                        {voice.language} · {voice.gender === "female" ? "Female" : "Male"} ·{" "}
+                        {voice.format.toUpperCase()} · {VOICE_PRESETS[voice.recommendedPreset].label}
+                      </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
-                    {hasSample && (
-                      <FileAudio className="w-4 h-4 text-emerald-600" aria-label="Sample attached" />
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {sampleUrl && (
+                      <FileAudio className="w-3.5 h-3.5 text-emerald-600" aria-label="Sample ready" />
                     )}
                     <span className="text-xs font-mono text-slate-400 tabular-nums">
                       {voice.filePath}
                     </span>
                   </div>
-                </button>
+                </div>
               );
             })
           )}
@@ -428,7 +488,7 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
               <div className="text-xs text-slate-500 tabular-nums">
                 Zero API Cost · ID #{activeVoice.id} · {activeVoice.language} ·{" "}
                 {activeVoice.gender === "female" ? "Female" : "Male"} ·{" "}
-                {activeVoice.filePath}
+                voices/{activeVoice.filePath}
               </div>
               <h2 className="text-xl font-bold text-slate-900 mt-1">
                 {activeVoice.name}
@@ -436,29 +496,28 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {localUrl ? (
+              {activeSampleUrl && (
                 <button
                   type="button"
-                  onClick={() => handleTogglePlay(localUrl)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-lg hover:bg-emerald-100 transition-colors whitespace-nowrap shrink-0"
+                  onClick={() => handleToggleQuickPlay(activeVoice)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors whitespace-nowrap shrink-0"
                 >
-                  {playingSample ? (
+                  {isPlayingActive ? (
                     <Square className="w-3.5 h-3.5" />
                   ) : (
                     <Play className="w-3.5 h-3.5" />
                   )}
-                  {playingSample ? "Stop Sample" : "Play Reference"}
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => singleFileRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0"
-                >
-                  <Upload className="w-3.5 h-3.5" />
-                  Attach {activeVoice.filePath}
+                  {isPlayingActive ? "ឈប់ស្តាប់" : "ស្តាប់សំឡេងដើម Kiri"}
                 </button>
               )}
+              <button
+                type="button"
+                onClick={() => singleFileRef.current?.click()}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0"
+              >
+                <Upload className="w-3.5 h-3.5" />
+                Replace File
+              </button>
               <button
                 type="button"
                 onClick={() => onAddSceneFromVoice(activeVoice, activePreset, testText)}
@@ -472,20 +531,21 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
 
           {/* Kiri Reference Transcript */}
           <div className="p-6 space-y-2.5">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-slate-900">
                 Reference Transcript (Auto-paired to VoxCPM2 --prompt-text)
               </h3>
               <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  disabled={previewLoading}
-                  onClick={() => handleListenKhmer(activeVoice.refText, "Reference Sample")}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-900 disabled:opacity-50 whitespace-nowrap shrink-0"
-                >
-                  <Volume2 className="w-3.5 h-3.5" />
-                  ស្តាប់ RefText
-                </button>
+                {activeSampleUrl && (
+                  <button
+                    type="button"
+                    onClick={() => handleOpenOriginalInPlayer(activeVoice)}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 hover:text-emerald-900 whitespace-nowrap shrink-0"
+                  >
+                    <Play className="w-3.5 h-3.5" />
+                    ស្តាប់ឯកសារដើម ({activeVoice.filePath})
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={handleCopyRefText}
@@ -629,7 +689,7 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
               />
 
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     disabled={previewLoading || !testText.trim()}
@@ -641,21 +701,21 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
                     ) : (
                       <Volume2 className="w-3.5 h-3.5" />
                     )}
-                    {previewLoading ? "កំពុងបង្កើតសំឡេង..." : "ស្តាប់សាកល្បង (Listen)"}
+                    {previewLoading ? "កំពុងបង្កើតសំឡេង..." : "ស្តាប់អត្ថបទថ្មី (Preview)"}
                   </button>
-                  {localUrl && (
+                  {activeSampleUrl && (
                     <button
                       type="button"
-                      onClick={() => handleTogglePlay(localUrl)}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium border border-slate-200 rounded-lg text-slate-700 hover:bg-slate-50 whitespace-nowrap shrink-0"
+                      onClick={() => handleOpenOriginalInPlayer(activeVoice)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium border border-emerald-200 bg-emerald-50 text-emerald-800 rounded-lg hover:bg-emerald-100 whitespace-nowrap shrink-0"
                     >
                       <Play className="w-3.5 h-3.5" />
-                      {playingSample ? "Stop Sample" : "Audition Voice File"}
+                      ស្តាប់សំឡេងដើម {activeVoice.name}
                     </button>
                   )}
                 </div>
                 <span className="text-xs text-slate-500">
-                  Instant Khmer audio preview · Local CLI uses 0 API keys
+                  Real 23-voice cloning runs offline in VoxCPM2 via voices/{activeVoice.filePath}
                 </span>
               </div>
 
@@ -663,7 +723,7 @@ export const VoiceBridgeView: React.FC<VoiceBridgeViewProps> = ({
                 <KhmerAudioPlayer
                   src={previewAudioUrl}
                   title={previewTitle}
-                  downloadName={`preview_${activeVoice.name.toLowerCase()}.wav`}
+                  downloadName={previewDownloadName}
                   autoPlay
                   onError={(msg) => setAudioNotice(msg)}
                 />

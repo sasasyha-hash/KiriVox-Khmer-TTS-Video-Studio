@@ -646,10 +646,11 @@ huggingface-cli download ggml-org/VoxCPM2-GGUF --local-dir .\\models\\voxcpm2-gg
 export function generateUnifiedReadmeMd(): string {
   return `# KiriVox Zero-API Khmer TTS & Video Kit (VoxCPM2 + 23 Kiri Voices)
 
-កញ្ចប់បញ្ចូលគ្នាដោយ **មិនប្រើ API Key (0 API Cost ១០០%)** រវាង **VoxCPM2** (48 kHz Local TTS & FFmpeg Video Pipeline) និង **បញ្ជីសំឡេង Kiri ទាំង ២៣** (\`Maly\`, \`Arun\`, \`Bora\`, \`Sophon\`, \`Sota\`...)។
+កញ្ចប់បញ្ចូលគ្នាដោយ **មិនប្រើ API Key (0 API Cost ១០០%)** រវាង **VoxCPM2** (48 kHz Local TTS & FFmpeg Video Pipeline) និង **បញ្ជីសំឡេង Kiri ទាំង ២៣** (\`Maly\`, \`Arun\`, \`Bora\`, \`Sophon\`, \`Sota\`...) ដែលមានឯកសារសំឡេងដើមភ្ជាប់មកជាមួយស្រាប់ក្នុង \`voices/\`។
 
 ## ១. រចនាសម្ព័ន្ធឯកសារបញ្ចូលគ្នា
-- \`scripts/khmer_tts.py\` — បម្លែងអក្សរខ្មែរទៅជា WAV 48 kHz លើកុំព្យូទ័រផ្ទាល់ និងភ្ជាប់ **Auto Voice Cloning** ជាមួយឯកសារសំឡេង Kiri ក្នុង Folder \`voices/\` + \`refText\` ដោយស្វ័យប្រវត្តិ
+- \`voices/\` — **ឯកសារសំឡេងដើម Kiri ទាំង ២៣ (\`.mp3\` / \`.wav\`)** ភ្ជាប់មកស្រាប់សម្រាប់ Auto Voice Cloning
+- \`scripts/khmer_tts.py\` — បម្លែងអក្សរខ្មែរទៅជា WAV 48 kHz លើកុំព្យូទ័រផ្ទាល់ និងភ្ជាប់ **Auto Voice Cloning** ជាមួយ \`voices/\` + \`refText\` ដោយស្វ័យប្រវត្តិ
 - \`scripts/video_pipeline.py\` — ផ្គុំរូបភាព/វីដេអូ + សំឡេង + Subtitle \`.srt\` ដោយស្វ័យប្រវត្តិជាមួយ FFmpeg
 - \`resources/unified_voices.json\` — បញ្ជីសំឡេងទាំង ២៣ (១៩ ខ្មែរ + ៤ អង់គ្លេស) បញ្ចូលគ្នាជាមួយ Preset ទាំង ៤ (\`news_anchor\`, \`storyteller\`, \`short_reel\`, \`teacher\`)
 - \`resources/voices.csv\` — តារាង Excel / Google Sheets (UTF-8 BOM)
@@ -657,12 +658,12 @@ export function generateUnifiedReadmeMd(): string {
 - \`references/low_vram_gguf_guide.md\` — ការណែនាំសម្រាប់ GPU 4 GB (GGUF Q8_0) ឬ CPU
 
 ## ២. របៀបប្រើប្រាស់ (ឥតគិតថ្លៃ API ១០០%)
-### A. បង្កើតសំឡេងពីសំឡេងគំរូ Kiri ទាំង ២៣ (Voice Cloning)
-ដាក់ឯកសារសំឡេងគំរូ (\`Maly.mp3\`, \`Sophon.wav\`, \`Sota.wav\`...) ក្នុង Folder \`voices/\` រួច Run៖
+### A. បង្កើតសំឡេងពីសំឡេងគំរូ Kiri ទាំង ២៣ (Voice Cloning ភ្លាមៗ)
+ឯកសារសំឡេងគំរូទាំង ២៣ (\`Maly.mp3\`, \`Sophon.wav\`, \`Sota.wav\`...) មានរួចជាស្រេចក្នុង Folder \`voices/\`៖
 \`\`\`bash
+pip install voxcpm soundfile numpy torch
 python scripts/khmer_tts.py --voice Sophon --text "សួស្តីអ្នកទាំងអស់គ្នា!" --output sophon_out.wav
 \`\`\`
-*(បើមិនទាន់មានឯកសារក្នុង \`voices/\` ទេ Script នឹងប្រើ VoxCPM2 Style Preset ដោយស្វ័យប្រវត្តិ)*
 
 ### B. ផលិតវីដេអូ + Subtitle ស្វ័យប្រវត្តិ
 \`\`\`bash
@@ -698,6 +699,22 @@ export async function buildMergedZipBlob(
   };
   zip.file("examples/storyboard.json", JSON.stringify(cleanStoryboard, null, 2));
   zip.file("examples/subtitles.srt", buildSrtFromScenes(storyboard.scenes));
+
+  await Promise.all(
+    voices.map(async (voice) => {
+      if (!voice.sampleUrl) return;
+      try {
+        const res = await fetch(voice.sampleUrl);
+        if (!res.ok) return;
+        const buf = await res.arrayBuffer();
+        if (buf.byteLength > 0) {
+          zip.file(`voices/${voice.filePath}`, buf);
+        }
+      } catch {
+        // Skip individual file fetch failures gracefully so the ZIP still exports
+      }
+    })
+  );
 
   return zip.generateAsync({ type: "blob" });
 }

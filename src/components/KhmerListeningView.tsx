@@ -19,6 +19,7 @@ interface ListenClip {
   presetLabel: string;
   text: string;
   url: string;
+  downloadName: string;
   durationSec?: number;
   createdAt: string;
 }
@@ -95,6 +96,7 @@ export const KhmerListeningView: React.FC<KhmerListeningViewProps> = ({
         presetLabel: VOICE_PRESETS[selectedPreset].label,
         text: clean,
         url,
+        downloadName: `khmer_${(selectedVoice?.name ?? "voice").toLowerCase()}.wav`,
         createdAt: new Date().toLocaleTimeString([], {
           hour: "2-digit",
           minute: "2-digit",
@@ -110,6 +112,27 @@ export const KhmerListeningView: React.FC<KhmerListeningViewProps> = ({
     }
   };
 
+  const handlePlayOriginalKiri = () => {
+    if (!selectedVoice?.sampleUrl) return;
+    setError(null);
+    const id = `orig_${selectedVoice.id}_${Date.now()}`;
+    const newClip: ListenClip = {
+      id,
+      voiceName: selectedVoice.name,
+      presetLabel: "សំឡេងដើម Kiri",
+      text: selectedVoice.refText,
+      url: selectedVoice.sampleUrl,
+      downloadName: selectedVoice.filePath,
+      createdAt: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+      }),
+    };
+    setClips((prev) => [newClip, ...prev].slice(0, 12));
+    setActiveClipId(id);
+  };
+
   const handleSelectVoice = (name: string) => {
     setSelectedVoiceName(name);
     const v = voices.find((item) => item.name === name);
@@ -119,7 +142,9 @@ export const KhmerListeningView: React.FC<KhmerListeningViewProps> = ({
   const handleDeleteClip = (id: string) => {
     setClips((prev) => {
       const target = prev.find((c) => c.id === id);
-      if (target) URL.revokeObjectURL(target.url);
+      if (target && target.url.startsWith("blob:")) {
+        URL.revokeObjectURL(target.url);
+      }
       return prev.filter((c) => c.id !== id);
     });
     if (activeClipId === id) {
@@ -138,7 +163,7 @@ export const KhmerListeningView: React.FC<KhmerListeningViewProps> = ({
                 កម្មវិធីស្តាប់ភាសាខ្មែរ សាកល្បង (Khmer Audio Test)
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                សរសេរ ឬជ្រើសរើសឃ្លាភាសាខ្មែរ រួចចុចស្តាប់សំឡេងសាកល្បងភ្លាមៗ
+                ស្តាប់សំឡេងដើម Kiri ទាំង ២៣ ផ្ទាល់ ឬសាកល្បងអានឃ្លាភាសាខ្មែរថ្មីៗ
               </p>
             </div>
             <span className="text-xs text-slate-500 tabular-nums">
@@ -230,19 +255,32 @@ export const KhmerListeningView: React.FC<KhmerListeningViewProps> = ({
               បម្លែងលេខ &amp; ភាគរយជាអក្សរខ្មែរមុនពេលអាន (2026 → ពីរពាន់ម្ភៃប្រាំមួយ)
             </label>
 
-            <button
-              type="button"
-              disabled={loading || !spokenText.trim()}
-              onClick={handleSynthesize}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium bg-blue-700 text-white rounded-lg hover:bg-blue-800 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0"
-            >
-              {loading ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <Volume2 className="w-4 h-4" />
+            <div className="flex flex-wrap items-center gap-2">
+              {selectedVoice?.sampleUrl && (
+                <button
+                  type="button"
+                  onClick={handlePlayOriginalKiri}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Play className="w-3.5 h-3.5" />
+                  ស្តាប់សំឡេងដើម {selectedVoice.name}
+                </button>
               )}
-              {loading ? "កំពុងបង្កើតសំឡេង..." : "ស្តាប់ភាសាខ្មែរ (Listen)"}
-            </button>
+
+              <button
+                type="button"
+                disabled={loading || !spokenText.trim()}
+                onClick={handleSynthesize}
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium bg-blue-700 text-white rounded-lg hover:bg-blue-800 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0"
+              >
+                {loading ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <Volume2 className="w-4 h-4" />
+                )}
+                {loading ? "កំពុងបង្កើតសំឡេង..." : "ស្តាប់អត្ថបទខាងលើ (Listen)"}
+              </button>
+            </div>
           </div>
 
           {error && (
@@ -259,7 +297,7 @@ export const KhmerListeningView: React.FC<KhmerListeningViewProps> = ({
               src={activeClip.url}
               title={`${activeClip.voiceName} · ${activeClip.presetLabel}`}
               subtitle={activeClip.text}
-              downloadName={`khmer_${activeClip.voiceName.toLowerCase()}.wav`}
+              downloadName={activeClip.downloadName}
               autoPlay
               onDurationMeasured={(dur) => {
                 setClips((prev) =>
@@ -272,7 +310,8 @@ export const KhmerListeningView: React.FC<KhmerListeningViewProps> = ({
             />
           ) : (
             <div className="text-center py-6 text-sm text-slate-500 bg-slate-50 border border-slate-200 rounded-xl">
-              ចុចប៊ូតុង <span className="font-semibold text-slate-700">ស្តាប់ភាសាខ្មែរ (Listen)</span> ខាងលើ ដើម្បីបង្កើត និងស្តាប់សំឡេងសាកល្បង។
+              ចុចប៊ូតុង <span className="font-semibold text-emerald-700">ស្តាប់សំឡេងដើម {selectedVoice?.name}</span> ឬ{" "}
+              <span className="font-semibold text-blue-700">ស្តាប់អត្ថបទខាងលើ</span> ដើម្បីស្តាប់សាកល្បង។
             </div>
           )}
         </div>

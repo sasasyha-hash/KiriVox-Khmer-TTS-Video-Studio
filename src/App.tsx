@@ -93,6 +93,7 @@ export default function App() {
                 format:
                   (rv.format as "mp3" | "wav") || existing?.format || "mp3",
                 filePath: rv.filePath || existing?.filePath || "",
+                sampleUrl: existing?.sampleUrl || "",
                 refText: rv.refText || existing?.refText || "",
                 recommendedPreset: existing?.recommendedPreset || "teacher",
               };

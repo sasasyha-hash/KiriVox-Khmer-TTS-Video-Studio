@@ -6,6 +6,7 @@ export interface KiriVoice {
   category: string;
   format: "mp3" | "wav";
   filePath: string;
+  sampleUrl: string;
   refText: string;
   recommendedPreset: PresetKey;
 }
@@ -99,6 +100,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "Maly.mp3",
+    sampleUrl: "/assets/aistudio/Maly_bc7fab0a.mp3",
     refText:
       "នេះគឺជាឧទាហរណ៍នៃរបៀបដែលសំឡេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសំឡេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធ ដែលមានគុណភាពខ្ពស់ដែលស័ក្តិសមបំផុតសម្រាប់សៀវភៅសំឡេង ការបញ្ចូលសំឡេងក្នុងវីដេអូ ការផ្សព្វផ្សាយពាណិជ្ជកម្ម និងគម្រោងផ្សេងៗជាច្រើនទៀត។",
     recommendedPreset: "storyteller",
@@ -111,6 +113,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "Arun.mp3",
+    sampleUrl: "/assets/aistudio/Arun_60bc7182.mp3",
     refText:
       "នេះគឺជាឧទាហរណ៍ នៃរបៀបដែលសំឡេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសំឡេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធ ដែលមានគុណភាពខ្ពស់ ដែលស័ក្តិសមបំផុត សម្រាប់សៀវភៅសំឡេង ការបញ្ចូលសំឡេងក្នុងវីដេអូ ការផ្សព្វផ្សាយពាណិជ្ជកម្ម និងគម្រោងផ្សេងៗជាច្រើនទៀត។",
     recommendedPreset: "news_anchor",
@@ -123,6 +126,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "Bora.mp3",
+    sampleUrl: "/assets/aistudio/Bora_642cc570.mp3",
     refText:
       "នេះគឺជាឧទាហរណ៍នៃរបៀបដែលសម្លេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសម្លេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធដែលមានគុណភាពខ្ពស់ ដែលស័ក្តិសមបំផុតសម្រាប់សៀវភៅសម្លេង ការបញ្ចូលសម្លេងក្នុងវីដេអូ ការផ្សព្វផ្សាយពាណិជ្ជកម្ម និងគម្រោងផ្សេងៗជាច្រើនទៀត។",
     recommendedPreset: "teacher",
@@ -135,6 +139,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "Borey.mp3",
+    sampleUrl: "/assets/aistudio/Borey_24516e01.mp3",
     refText:
       "នេះគឺជាឧទាហរណ៍នៃរបៀបដែលសម្លេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសម្លេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធ ដែលធ្វើឱ្យអ្នកស្តាប់ងាយស្រួលយល់ និងមានអារម្មណ៍ជឿជាក់ទៅលើបច្ចេកវិទ្យាថ្មីមួយនេះ។",
     recommendedPreset: "news_anchor",
@@ -147,6 +152,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "Bosba.mp3",
+    sampleUrl: "/assets/aistudio/Bosba_2118e624.mp3",
     refText:
       "នេះគឺជាឧទាហរណ៍នៃរបៀបដែលសម្លេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសម្លេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធ ដែលធ្វើឱ្យអ្នកស្តាប់ងាយស្រួលយល់ និងមានអារម្មណ៍ជឿជាក់ទៅលើបច្ចេកវិទ្យាថ្មីមួយនេះ។",
     recommendedPreset: "short_reel",
@@ -159,6 +165,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "Chanda.mp3",
+    sampleUrl: "/assets/aistudio/Chanda_6cbbcda0.mp3",
     refText:
       "នេះគឺជាឧទាហរណ៍នៃរបៀបដែលសម្លេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសម្លេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធ ដែលមានគុណភាពខ្ពស់ដែលសាកសមបំផុតសម្រាប់សៀវភៅសម្លេង ការបញ្ចូលសម្លេងក្នុងវីដេអូ ការផ្សព្វផ្សាយពាណិជ្ជកម្ម និងគម្រោងផ្សេងៗជាច្រើនទៀត។",
     recommendedPreset: "teacher",
@@ -171,6 +178,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "Dara.mp3",
+    sampleUrl: "/assets/aistudio/Dara_a7cf3c93.mp3",
     refText:
       "នេះគឺជាឧទាហរណ៍នៃរបៀបដែលសំឡេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសំឡេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធ ដែលមានគុណភាពខ្ពស់ដែលស័ក្តិសមបំផុតសម្រាប់សៀវភៅសំឡេង ការបញ្ចូលសំឡេងក្នុងវីដេអូ ការផ្សព្វផ្សាយពាណិជ្ជកម្ម និងគម្រោងផ្សេងៗជាច្រើនទៀត។",
     recommendedPreset: "short_reel",
@@ -183,6 +191,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "Emma.mp3",
+    sampleUrl: "/assets/aistudio/Emma_5b72ef2e.mp3",
     refText:
       "This is an example of how this voice speaks English, with high-quality, accurate pronunciation that is well suited for audiobooks, video voiceovers, advertisements, and many other projects.",
     recommendedPreset: "teacher",
@@ -195,6 +204,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "Ethan.mp3",
+    sampleUrl: "/assets/aistudio/Ethan_959e95e5.mp3",
     refText:
       "This is an example of how this voice speaks English, with high-quality, accurate pronunciation that is well suited for audiobooks, video voiceovers, advertisements, and many other projects.",
     recommendedPreset: "news_anchor",
@@ -207,6 +217,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "James.mp3",
+    sampleUrl: "/assets/aistudio/James_a8b73e8f.mp3",
     refText:
       "This is an example of how this voice speaks English, with high-quality, accurate pronunciation that is well suited for audiobooks, video voiceovers, advertisements, and many other projects.",
     recommendedPreset: "storyteller",
@@ -219,6 +230,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "wav",
     filePath: "Mey.wav",
+    sampleUrl: "/assets/aistudio/Mey_04d94724.wav",
     refText:
       "នេះគឺជាឧទាហរណ៍នៃរបៀបដែលសំឡេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសំឡេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធ ដែលមានគុណភាពខ្ពស់ដែលស័ក្តិសមបំផុតសម្រាប់សៀវភៅសំឡេង ការបញ្ចូលសំឡេងក្នុងវីដេអូ ការផ្សព្វផ្សាយពាណិជ្ជកម្ម និងគម្រោងផ្សេងៗជាច្រើនទៀត។",
     recommendedPreset: "teacher",
@@ -231,6 +243,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "Neary.mp3",
+    sampleUrl: "/assets/aistudio/Neary_0948d00c.mp3",
     refText:
       "នេះគឺជាឧទាហរណ៍នៃរបៀបដែលសម្លេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសម្លេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធដែលមានគុណភាពខ្ពស់ ដែលសាកសមបំផុតសម្រាប់សៀវភៅសម្លេង ការបញ្ចូលសម្លេងក្នុងវីដេអូ ការផ្សព្វផ្សាយពាណិជ្ជកម្ម និងទម្រង់ផ្សេងៗជាច្រើនទៀត។",
     recommendedPreset: "news_anchor",
@@ -243,6 +256,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "wav",
     filePath: "Nita.wav",
+    sampleUrl: "/assets/aistudio/Nita_486062b5.wav",
     refText:
       "នេះគឺជាឧទាហរណ៍នៃរបៀបដែលសម្លេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសម្លេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធដែលមានគុណភាពខ្ពស់ ដែលស័ក្តិសមបំផុតសម្រាប់សៀវភៅសម្លេង ការបញ្ចូលសម្លេងក្នុងវីដេអូ ការផ្សព្វផ្សាយពាណិជ្ជកម្ម និងគម្រោងផ្សេងៗជាច្រើនទៀត។",
     recommendedPreset: "short_reel",
@@ -255,6 +269,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "Olivia.mp3",
+    sampleUrl: "/assets/aistudio/Olivia_bd0ee0cf.mp3",
     refText:
       "This is an example of how this voice speaks English, with high-quality, accurate pronunciation that is well suited for audiobooks, video voiceovers, advertisements, and many other projects.",
     recommendedPreset: "short_reel",
@@ -267,6 +282,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "Oudom.mp3",
+    sampleUrl: "/assets/aistudio/Oudom_b71f48d6.mp3",
     refText:
       "នេះគឺជាឧទាហរណ៍ នៃរបៀបដែលសំឡេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសំឡេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធ ដែលមានគុណភាពខ្ពស់ ដែលស័ក្តិសមបំផុតសម្រាប់សៀវភៅសំឡេង ការបញ្ចូលសំឡេងក្នុងវីដេអូ ការផ្សព្វផ្សាយពាណិជ្ជកម្ម និងគម្រោងផ្សេងៗជាច្រើនទៀត។",
     recommendedPreset: "news_anchor",
@@ -279,6 +295,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "Phanin.mp3",
+    sampleUrl: "/assets/aistudio/Phanin_eaa3e58b.mp3",
     refText:
       "នេះគឺជាឧទាហរណ៍ នៃរបៀបដែលសំឡេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសំឡេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធ ដែលមានគុណភាពខ្ពស់ ដែលសាកសមបំផុតសម្រាប់សៀវភៅសំឡេង ការបញ្ចូលសំឡេងក្នុងវីដេអូ ការផ្សព្វផ្សាយពាណិជ្ជកម្ម និងគម្រោងផ្សេងៗជាច្រើនទៀត។",
     recommendedPreset: "teacher",
@@ -291,6 +308,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "Rithy.mp3",
+    sampleUrl: "/assets/aistudio/Rithy_f3851cf5.mp3",
     refText:
       "នេះគឺជាឧទាហរណ៍នៃរបៀបដែលសំឡេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសំឡេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធ ដែលមានគុណភាពខ្ពស់ ដែលសាកសមបំផុតសម្រាប់សៀវភៅសំឡេង ការបញ្ចូលសំឡេងក្នុងវីដេអូ ការផ្សព្វផ្សាយពាណិជ្ជកម្ម និងគម្រោងផ្សេងៗជាច្រើនទៀត។",
     recommendedPreset: "news_anchor",
@@ -303,6 +321,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "wav",
     filePath: "Seth.wav",
+    sampleUrl: "/assets/aistudio/Seth_98eeb13e.wav",
     refText:
       "នេះគឺជាឧទាហរណ៍នៃរបៀបដែលសំឡេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសំឡេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធ ដែលមានគុណភាពខ្ពស់ដែលស័ក្តិសមបំផុតសម្រាប់សៀវភៅសំឡេង ការបញ្ចូលសំឡេងក្នុងវីដេអូ ការផ្សព្វផ្សាយពាណិជ្ជកម្ម និងគម្រោងផ្សេងៗជាច្រើនទៀត។",
     recommendedPreset: "teacher",
@@ -315,6 +334,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "Setha.mp3",
+    sampleUrl: "/assets/aistudio/Setha_0b5b6acd.mp3",
     refText:
       "នេះគឺជាឧទាហរណ៍នៃរបៀបដែលសំឡេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសំឡេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធដែលមានគុណភាពខ្ពស់ ដែលស័ក្តិសមបំផុតសម្រាប់សៀវភៅសំឡេង ការបញ្ចូលសំឡេងក្នុងវីដេអូ ការផ្សព្វផ្សាយពាណិជ្ជកម្ម និងគម្រោងផ្សេងៗជាច្រើនទៀត",
     recommendedPreset: "short_reel",
@@ -327,6 +347,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "wav",
     filePath: "Soklin.wav",
+    sampleUrl: "/assets/aistudio/Soklin_01316a42.wav",
     refText:
       "នេះគឺជាឧទាហរណ៍នៃរបៀបដែលសំឡេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសំឡេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធ ដែលមានគុណភាពខ្ពស់ដែលស័ក្តិសមបំផុតសម្រាប់សៀវភៅសំឡេង ការបញ្ចូលសំឡេងក្នុងវីដេអូ ការផ្សព្វផ្សាយពាណិជ្ជកម្ម និងគម្រោងផ្សេងៗជាច្រើនទៀត។",
     recommendedPreset: "news_anchor",
@@ -339,6 +360,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "wav",
     filePath: "Sophon.wav",
+    sampleUrl: "/assets/aistudio/Sophon_784c3ae1.wav",
     refText:
       "នេះគឺជាគំរូសំឡេងនិទានរឿងជាភាសាខ្មែរ ដែលមានការបញ្ចេញសំឡេងច្បាស់លាស់ ត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធ និងមានទឹកដមសំឡេងពីរោះ ទន់ភ្លន់ ប្រកបដោយមនោសញ្ចេតនា។ សំឡេងនេះអាចបង្ហាញពីអារម្មណ៍ និងបង្កើតភាពរស់រវើកក្នុងសាច់រឿង ធ្វើឱ្យអ្នកស្តាប់មានអារម្មណ៍ដូចជាកំពុងស្ថិតនៅក្នុងហេតុការណ៍ពិតៗ។",
     recommendedPreset: "storyteller",
@@ -351,6 +373,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "wav",
     filePath: "Sota.wav",
+    sampleUrl: "/assets/aistudio/Sota_ecba1938.wav",
     refText:
       "នេះគឺជាគំរូសំឡេងនិទានរឿងជាភាសាខ្មែរ ដែលមានការបញ្ចេញសំឡេងច្បាស់លាស់ ត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធ និងមានទឹកដមសំឡេងពីរោះ ទន់ភ្លន់ ប្រកបដោយមនោសញ្ចេតនា។ សំឡេងនេះអាចបង្ហាញពីអារម្មណ៍ និងបង្កើតភាពរស់រវើកក្នុងសាច់រឿង ធ្វើឱ្យអ្នកស្តាប់មានអារម្មណ៍ដូចជាកំពុងស្ថិតនៅក្នុងហេតុការណ៍ពិតៗ។",
     recommendedPreset: "storyteller",
@@ -363,6 +386,7 @@ export const KIRI_VOICES: KiriVoice[] = [
     category: "Standard",
     format: "mp3",
     filePath: "Theary.mp3",
+    sampleUrl: "/assets/aistudio/Theary_3f7de0ed.mp3",
     refText:
       "នេះគឺជាឧទាហរណ៍នៃរបៀបដែលសម្លេងនេះនិយាយភាសាខ្មែរ ជាមួយនឹងការបញ្ចេញសម្លេងត្រឹមត្រូវតាមអក្ខរាវិរុទ្ធដែលមានគុណភាពខ្ពស់ ដែលសាកសមបំផុតសម្រាប់សៀវភៅសម្លេង ការបញ្ចូលសម្លេងក្នុងវីដេអូ ការផ្សព្វផ្សាយពាណិជ្ជកម្ម និងគម្រោងផ្សេងៗជាច្រើនទៀត។",
     recommendedPreset: "teacher",
